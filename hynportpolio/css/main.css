@@ -1,0 +1,358 @@
+@charset "utf-8";
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@100..900&display=swap');
+@import url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff'); /* 감각적인 제목용 폰트 추가 */
+
+/* 디자인 가이드 컬러 팔레트 등록 */
+:root {
+  --primary-pink: #fffb0f;
+  --secondary-beige: #ffdbc5;
+  --point-blue: #1800ad;
+  --dark-gray: #1e1e1e;
+  --light-bg: #fcfcfc;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  list-style: none;
+  font-family: "Noto Sans KR", sans-serif;
+}
+
+body {
+  color: var(--dark-gray);
+  background-color: var(--light-bg);
+  line-height: 1.6;
+}
+
+/* 헤더 영역 수정 - 감각적인 무드로 변경 */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(248, 0, 0, 0.85);
+  backdrop-filter: blur(10px); /* 트렌디한 흐림 효과 */
+  color: #ffffff;
+  padding: 0 4rem;
+  height: 90px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-family: 'GmarketSansMedium', sans-serif;
+  font-size: 1.6rem;
+  font-weight: bold;
+  letter-spacing: -0.5px;
+}
+
+.logo span {
+  color: var(--primary-pink);
+}
+
+.navbar .menu {
+  display: flex;
+}
+
+.menu-m {
+  position: relative;
+  text-align: center;
+  width: 140px;
+  padding: 1.5rem 0;
+}
+
+.navbar a {
+  color: #ffffff;
+  text-decoration: none;
+  display: block;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.navbar a:hover, 
+.menu-m:hover > a {
+  color: var(--primary-pink);
+}
+
+/* 서브메뉴 인터랙션 수정 */
+.submenu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 160px;
+  background-color: rgba(255, 6, 6, 0.95);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.menu-m:hover .submenu {
+  display: block;
+}
+
+.submenu li {
+  border-bottom: 1px solid #0400ff;
+}
+
+.submenu li:last-child {
+  border-bottom: none;
+}
+
+.submenu li a {
+  color: #cccccc;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: normal;
+}
+
+.submenu li a:hover {
+  background-color: var(--point-blue);
+  color: #ffffff;
+}
+
+/* 섹션 - 메인 비주얼 영역 */
+.hero {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.4)), url(../images/로고.png);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 85vh;
+  text-align: center;
+  color: #ffffff;
+}
+
+.hero-content h1 {
+  font-family: 'GmarketSansMedium', sans-serif;
+  font-size: 4rem;
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+  color: #ffffff;
+  text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.hero-content p {
+  font-size: 1.4rem;
+  margin-bottom: 2.5rem;
+  color: var(--secondary-beige); /* 포인트 컬러 매칭 */
+  font-weight: 300;
+}
+
+.cta-btn {
+  background-color: var(--primary-pink);
+  color: #ffffff;
+  padding: 1rem 2.5rem;
+  border: 0;
+  font-size: 1.2rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+  border-radius: 50px; /* 둥근 버튼으로 트렌디하게 변경 */
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(255, 238, 0, 0.4);
+}
+
+.cta-btn:hover {
+  background-color: var(--point-blue);
+  box-shadow: 0 4px 15px rgba(24, 0, 173, 0.4);
+  transform: translateY(-3px);
+}
+
+/* 섹션 - 작업물 영역 */
+.t_work {
+  text-align: center;
+  background-color: #111111;
+  padding: 100px 20px 40px 20px;
+}
+
+.t_work h1 {
+  font-family: 'GmarketSansMedium', sans-serif;
+  color: #ffffff;
+  font-size: 2.5rem;
+  letter-spacing: -1px;
+}
+
+.t_work h1 span {
+  color: var(--primary-pink);
+}
+
+.work {
+  background-color: #111111;
+  height: auto;
+  padding: 60px 0 120px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+}
+
+.hexa {
+  width: 360px;
+  height: 360px;
+  position: relative;
+  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.hexa:hover {
+  transform: translateY(-20px);
+}
+
+/* 캡션 그라데이션 디자인 가이드 톤으로 수정 */
+.hexa .cap {
+  position: absolute;
+  width: inherit;
+  height: inherit;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 30px;
+  text-align: center;
+  transform: scale(0.95);
+  opacity: 0;
+  z-index: 2;
+  transition: all 0.4s ease;
+}
+
+.hexa:hover .cap {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* 디자인 가이드의 딥블루 -> 마젠타 핑크 조합의 트렌디 그라데이션 */
+.hexa:nth-child(1) .cap,
+.hexa:nth-child(2) .cap,
+.hexa:nth-child(3) .cap {
+  background: linear-gradient(135deg, rgba(255, 230, 0, 0.85) 0%, rgba(32, 216, 7, 0.85) 100%);
+  clip-path: polygon(50% 0, 100% 30%, 100% 70%, 50% 100%, 0 70%, 0 30%);
+}
+
+.shape {
+  clip-path: polygon(50% 0, 100% 30%, 100% 70%, 50% 100%, 0 70%, 0 30%);
+  width: inherit;
+  height: inherit;
+  position: absolute;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.shape img {
+  width: inherit;
+  height: inherit;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* 섹션 - 어바웃 영역 */
+.about {
+  padding: 120px 0;
+  background-color: var(--light-bg);
+  display: flex;
+  justify-content: center;
+}
+
+.section-inner {
+  width: 1280px;
+  padding: 0 20px;
+}
+
+.accordion-content {
+  display: flex;
+  gap: 30px;
+}
+
+.focus {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.focus h2 {
+  font-family: 'GmarketSansMedium', sans-serif;
+  font-size: 2.5rem;
+  line-height: 1.3;
+  margin-bottom: 20px;
+}
+
+.focus h2 span {
+  color: var(--primary-pink);
+}
+
+.accordion {
+  flex: 3;
+  display: flex;
+  gap: 15px;
+}
+
+.accordion li {
+  height: 600px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 40px;
+  background-color: #ffffff;
+  border: 1px solid #eeeeee;
+  border-radius: 12px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.accordion li:hover {
+  flex: 2;
+  background-color: #ffffff;
+  border-color: var(--primary-pink);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+}
+
+.accordion li .number {
+  font-family: 'GmarketSansMedium', sans-serif;
+  font-size: 6rem;
+  color: #eeeeee;
+  line-height: 1;
+  margin-bottom: 20px;
+  transition: color 0.5s ease;
+}
+
+.accordion li:hover .number {
+  color: var(--secondary-beige);
+}
+
+/* 기존 무거운 검은 밑줄 대신 얇고 세련된 라인 처리 */
+.accordion li .number:after {
+  content: '';
+  position: absolute;
+  height: 2px;
+  width: 0;
+  background-color: var(--primary-pink);
+  bottom: 0;
+  left: 0;
+  transition: width 0.5s ease;
+}
+
+.accordion li:hover .number:after {
+  width: 100%;
+}
+
+/* 푸터 영역 */
+.footer {
+  text-align: center;
+  background-color: var(--dark-gray);
+  color: #888888;
+  padding: 3rem 2rem;
+  font-size: 0.9rem;
+  border-top: 1px solid #222222;
+}
+
+.footer span {
+  color: var(--primary-pink);
+}
